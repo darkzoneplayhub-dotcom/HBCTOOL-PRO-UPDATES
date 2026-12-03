@@ -1,0 +1,23 @@
+name: HBCTOOL PRO 2.0 Android Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: unzip -o HBCTOOL_PRO_2.0_CLOUD.zip -d projeto
+      - working-directory: projeto
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HBCTOOL-PRO-2.0-APK
+          path: projeto/app/build/outputs/apk/debug/*.apk
